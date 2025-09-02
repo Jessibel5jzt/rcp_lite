@@ -1,0 +1,176 @@
+{
+  "appTitle": "Flutter Learning Demo",
+  "home": "Home",
+  "favorites": "Favorites",
+  "counter": "Counter",
+  "todo": "Todo",
+  "stats": "Stats",
+  "settings": "Settings",
+  "wordGenerator": "Smart Word Generator",
+  "randomWord": "Random Word",
+  "next": "Next",
+  "favorite": "Favorite",
+  "favorited": "Favorited",
+  "share": "Share",
+  "copy": "Copy",
+  "delete": "Delete",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "save": "Save",
+  "close": "Close",
+  "export": "Export",
+  "help": "Help",
+  "about": "About",
+  "motivationalQuote": "Daily Motivation 💪",
+  "todayMotivation": "Keep going today! 💪",
+  "recentFavorites": "Recent Favorites",
+  "favoritesList": "Favorites List",
+  "noFavorites": "No favorites yet\nGo generate some words and favorite them!",
+  "searchFavorites": "Search favorites...",
+  "clearAll": "Clear All",
+  "exportList": "Export List",
+  "deleteFavorite": "Delete Favorite",
+  "deleteFavoriteConfirm": "Are you sure you want to delete \"{word}\"?",
+  "clearAllConfirm": "Are you sure you want to clear all {count} favorites? This action cannot be undone.",
+  "favoritesCleared": "Favorites cleared",
+  "wordCopied": "Copied \"{word}\" to clipboard",
+  "smartCounter": "Smart Counter",
+  "totalClicks": "Total Clicks",
+  "todaysClicks": "Today's Clicks",
+  "dailyGoal": "Daily Goal",
+  "goalAchieved": "🎉 Achieved!",
+  "usageDays": "Usage Days",
+  "average": "Average",
+  "counterStats": "Counter Statistics",
+  "resetCounter": "Reset Counter",
+  "resetCounterConfirm": "Are you sure you want to reset the counter to 0?",
+  "counterReset": "Counter reset",
+  "todoList": "Todo List",
+  "addTodo": "Add Todo",
+  "todoPlaceholder": "Enter todo item...",
+  "add": "Add",
+  "noTodos": "No todos yet\nTap the + button to add one!",
+  "pending": "Pending",
+  "completed": "Completed",
+  "total": "Total",
+  "clearCompleted": "Clear Completed",
+  "deleteTodo": "Delete Todo",
+  "deleteTodoConfirm": "Are you sure you want to delete \"{todo}\"?",
+  "clearCompletedConfirm": "Are you sure you want to clear all {count} completed todos?",
+  "completedTodosCleared": "Completed todos cleared",
+  "statisticsAnalysis": "Statistics Analysis",
+  "todayProgress": "Today's Progress",
+  "studyTimer": "Study Timer",
+  "start": "Start",
+  "pause": "Pause",
+  "reset": "Reset",
+  "appStatistics": "App Statistics",
+  "favoriteWords": "Favorite Words",
+  "clicksTotal": "Total Clicks",
+  "clicksToday": "Today's Clicks",
+  "wordsGenerated": "Words Generated",
+  "todoItems": "Todo Items",
+  "completedItems": "Completed",
+  "darkMode": "Dark Mode",
+  "fontSize": "Font Size",
+  "themeColor": "Theme Color",
+  "notifications": "Push Notifications",
+  "editProfile": "Edit Profile",
+  "name": "Name",
+  "email": "Email",
+  "profileUpdated": "Profile updated successfully",
+  "selectThemeColor": "Select Theme Color",
+  "setDailyGoal": "Set Daily Goal",
+  "goal": "Goal",
+  "clicks": "clicks",
+  "dailyGoalSet": "Daily goal set to {goal} clicks",
+  "resetDailyProgress": "Reset Daily Progress",
+  "resetDailyConfirm": "Are you sure you want to reset today's click progress?",
+  "dailyProgressReset": "Daily progress reset",
+  "exportData": "Export Data",
+  "dataCopied": "Data copied to clipboard",
+  "clearAllData": "Clear All Data",
+  "clearDataConfirm": "Are you sure you want to clear all app data? This action cannot be undone!",
+  "confirmClear": "Confirm Clear",
+  "allDataCleared": "All data cleared",
+  "versionInfo": "Version Info",
+  "version": "v1.0.0 - Flutter Demo",
+  "framework": "Development Framework",
+  "frameworkInfo": "Flutter 3.x + Material Design 3",
+  "giveRating": "Give Rating",
+  "rateApp": "Rate App ⭐",
+  "ratingMessage": "Thank you for using our Flutter Demo app!\n\nThis app demonstrates core Flutter features:\n• State Management (Provider)\n• Navigation System\n• Material Design 3\n• Responsive Layout\n• User Interaction\n\nIf you find this app helpful for learning Flutter, please give us a rating!",
+  "rateLater": "Rate Later",
+  "thankYou": "Thank you for your support! ⭐⭐⭐⭐⭐",
+  "helpContent": "🏠 Home - Random Word Generator\n• Tap \"Next\" to generate new words\n• Tap \"Favorite\" to save words\n• View motivational quotes\n\n❤️ Favorites - Word Management\n• View all favorite words\n• Copy words to clipboard\n• Batch manage favorites\n\n🔢 Counter - Click Counter\n• Track total clicks\n• Set daily goals\n• View usage stats\n\n✅ Todo - Task Management\n• Add and manage todos\n• Mark completion status\n• View completion stats\n\n📊 Stats - Data Analysis\n• View app usage data\n• Study timer\n• Daily goal progress\n\n⚙️ Settings - Personalization\n• Switch dark/light theme\n• Adjust font size\n• Select theme colors\n• Manage user profile",
+  "language": "Language",
+  "languageSelection": "Language Selection",
+    "increase": "Increase",
+  "decrease": "Decrease",
+  "totalClickCount": "Total Click Count",
+  "chinese": "Chinese",
+  "english": "English",
+  "languageChanged": "Language changed successfully",
+  "statsDataRefreshed": "Statistics data refreshed",
+  "favoriteVocabulary": "Favorite Vocabulary",
+  "generatedWords": "Generated Words", 
+  "generatedTotal": "Generated Total",
+  "pushNotifications": "Push Notifications",
+  "clicksGoal": "clicks",
+  "exportAllData": "Export all app data",
+  "irreversibleAction": "Irreversible action",
+  "selectLanguage": "Select Language",
+  "goalClicks": "Goal: {count} clicks",
+  "@goalClicks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resetDailyProgressTitle": "Reset Daily Progress",
+  "resetDailyProgressConfirm": "Are you sure you want to reset today's click progress?",
+  "defaultUsername": "Flutter Learner",
+  "motivationalQuote1": "Keep going today! 💪",
+  "motivationalQuote2": "Learning makes life better ✨",
+  "motivationalQuote3": "Every click is progress 🚀",
+  "motivationalQuote4": "Stay curious, keep learning 📚",
+  "motivationalQuote5": "Code changes the world 🌍",
+  "motivationalQuote6": "Flutter makes development easier 💙",
+  "dailyGoalSettings": "Daily Goal Settings",
+  "pageNotImplemented": "No page implemented for index {index}",
+  "@pageNotImplemented": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingWithCount": "Pending ({count})",
+  "@pendingWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "completedWithCount": "Completed ({count})",
+  "@completedWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayClicksProgress": "Today's clicks: {current}/{goal}",
+  "@todayClicksProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  }
+}

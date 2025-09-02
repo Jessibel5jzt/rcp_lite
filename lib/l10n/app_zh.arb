@@ -1,0 +1,173 @@
+{
+  "appTitle": "Flutter 学习演示",
+  "home": "首页",
+  "favorites": "收藏",
+  "counter": "计数器",
+  "todo": "待办",
+  "stats": "统计",
+  "settings": "设置",
+  "wordGenerator": "智能单词生成器",
+  "randomWord": "随机单词",
+  "next": "下一个",
+  "favorite": "收藏",
+  "favorited": "已收藏",
+  "share": "分享",
+  "copy": "复制",
+  "delete": "删除",
+  "cancel": "取消",
+  "confirm": "确认",
+  "save": "保存",
+  "close": "关闭",
+  "export": "导出",
+  "help": "帮助",
+  "about": "关于",
+  "motivationalQuote": "今日励志 💪",
+  "todayMotivation": "今天也要加油哦！💪",
+  "recentFavorites": "最近收藏",
+  "favoritesList": "收藏列表",
+  "noFavorites": "还没有收藏任何单词\n去首页生成一些单词并收藏吧！",
+  "searchFavorites": "搜索收藏的单词...",
+  "clearAll": "清空列表",
+  "exportList": "导出列表",
+  "deleteFavorite": "删除收藏",
+  "deleteFavoriteConfirm": "确定要删除 \"{word}\" 吗？",
+  "clearAllConfirm": "确定要清空所有 {count} 个收藏的单词吗？此操作不可撤销。",
+  "favoritesCleared": "收藏列表已清空",
+  "wordCopied": "已复制 \"{word}\" 到剪贴板",
+  "smartCounter": "智能计数器",
+  "totalClicks": "总点击次数",
+  "todaysClicks": "今日点击",
+  "dailyGoal": "每日目标",
+  "goalAchieved": "🎉 已达成！",
+  "usageDays": "使用天数",
+  "average": "平均值",
+  "counterStats": "计数器统计",
+  "resetCounter": "重置计数器",
+  "resetCounterConfirm": "确定要将计数器重置为0吗？",
+  "counterReset": "计数器已重置",
+  "todoList": "待办事项",
+  "addTodo": "添加待办",
+  "todoPlaceholder": "输入待办事项...",
+  "add": "添加",
+  "noTodos": "还没有待办事项\n点击右下角按钮添加一个吧！",
+  "pending": "待完成",
+  "completed": "已完成",
+  "total": "总计",
+  "clearCompleted": "清除已完成",
+  "deleteTodo": "删除待办事项",
+  "deleteTodoConfirm": "确定要删除 \"{todo}\" 吗？",
+  "clearCompletedConfirm": "确定要清除所有 {count} 个已完成的待办事项吗？",
+  "completedTodosCleared": "已完成的待办事项已清除",
+  "statisticsAnalysis": "统计分析",
+  "todayProgress": "今日进度",
+  "studyTimer": "学习计时器",
+  "start": "开始",
+  "pause": "暂停",
+  "reset": "重置",
+  "appStatistics": "应用统计",
+  "favoriteWords": "收藏单词",
+  "clicksTotal": "点击总数",
+  "clicksToday": "今日点击",
+  "wordsGenerated": "生成单词",
+  "todoItems": "待办事项",
+  "completedItems": "已完成",
+  "darkMode": "深色模式",
+  "fontSize": "字体大小",
+  "themeColor": "主题色彩",
+  "notifications": "推送通知",
+  "editProfile": "编辑资料",
+  "name": "姓名",
+  "email": "邮箱",
+  "profileUpdated": "资料更新成功",
+  "selectThemeColor": "选择主题色彩",
+  "setDailyGoal": "设置每日目标",
+  "goal": "目标",
+  "clicks": "次点击",
+  "dailyGoalSet": "每日目标已设置为 {goal} 次",
+  "resetDailyProgress": "重置今日进度",
+  "resetDailyConfirm": "确定要重置今日的点击进度吗？",
+  "dailyProgressReset": "今日进度已重置",
+  "exportData": "导出数据",
+  "dataCopied": "数据已复制到剪贴板",
+  "clearAllData": "清除所有数据",
+  "clearDataConfirm": "确定要清除所有应用数据吗？此操作不可撤销！",
+  "confirmClear": "确认清除",
+  "allDataCleared": "所有数据已清除",
+  "versionInfo": "版本信息",
+  "version": "v1.0.0 - Flutter 演示",
+  "framework": "开发框架",
+  "frameworkInfo": "Flutter 3.x + Material Design 3",
+  "giveRating": "给个好评",
+  "rateApp": "给好评 ⭐",
+  "ratingMessage": "感谢使用我们的Flutter演示应用！\n\n这个应用展示了Flutter开发的核心功能：\n• 状态管理 (Provider)\n• 导航系统\n• Material Design 3\n• 响应式布局\n• 用户交互\n\n如果您觉得这个应用对学习Flutter有帮助，请给我们一个好评！",
+  "rateLater": "稍后再说",
+  "thankYou": "感谢您的支持！⭐⭐⭐⭐⭐",
+  "helpContent": "🏠 首页 - 随机单词生成器\n• 点击\"下一个\"生成新单词\n• 点击\"收藏\"保存喜欢的单词\n• 查看励志语句保持学习动力\n\n❤️ 收藏 - 管理收藏的单词\n• 查看所有收藏的单词\n• 复制单词到剪贴板\n• 批量管理收藏列表\n\n🔢 计数器 - 点击计数功能\n• 记录总点击次数\n• 设置每日目标\n• 查看使用统计\n\n✅ 待办 - 任务管理\n• 添加和管理待办事项\n• 标记完成状态\n• 查看完成统计\n\n📊 统计 - 数据分析\n• 查看应用使用数据\n• 学习时间计时器\n• 每日目标进度\n\n⚙️ 设置 - 个性化配置\n• 切换深色/浅色主题\n• 调整字体大小\n• 选择主题色彩\n• 管理用户资料",
+  "language": "语言",
+  "languageSelection": "语言选择",
+  "totalClickCount": "总点击次数",
+  "chinese": "中文",
+  "english": "English",
+  "languageChanged": "语言切换成功",
+  "statsDataRefreshed": "统计数据已刷新",
+  "favoriteVocabulary": "收藏词汇",
+  "generatedTotal": "生成总数",
+  "pushNotifications": "推送通知",
+  "clicksGoal": "次点击",
+  "exportAllData": "导出所有应用数据",
+  "irreversibleAction": "不可撤销操作",
+  "selectLanguage": "选择语言",
+  "goalClicks": "目标: {count} 次点击",
+  "@goalClicks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resetDailyProgressTitle": "重置今日进度",
+  "resetDailyProgressConfirm": "确定要重置今日的点击进度吗？",
+  "defaultUsername": "Flutter 学习者",
+  "motivationalQuote1": "今天也要加油哦！💪",
+  "motivationalQuote2": "学习让生活更美好 ✨",
+  "motivationalQuote3": "每一次点击都是进步 🚀",
+  "motivationalQuote4": "保持好奇心，持续学习 📚",
+  "motivationalQuote5": "代码改变世界 🌍",
+  "motivationalQuote6": "Flutter 让开发更简单 💙",
+  "dailyGoalSettings": "每日目标设置",
+  "pageNotImplemented": "没有为索引 {index} 实现页面",
+  "@pageNotImplemented": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingWithCount": "待完成 ({count})",
+  "@pendingWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "completedWithCount": "已完成 ({count})",
+  "@completedWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayClicksProgress": "今日点击: {current}/{goal}",
+  "@todayClicksProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  }
+}
