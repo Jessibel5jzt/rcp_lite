@@ -172,5 +172,23 @@
         "type": "int"
       }
     }
-  }
+  },
+  "records": "Records",
+  "totalTime": "Total Time",
+  "timerRecords": "Timer Records",
+  "noRecords": "No records yet",
+  "addDescription": "Add Description",
+  "description": "Description",
+  "descriptionPlaceholder": "Enter timer description...",
+  "startTime": "Start Time",
+  "endTime": "End Time",
+  "duration": "Duration",
+  "deleteRecord": "Delete Record",
+  "deleteRecordConfirm": "Are you sure you want to delete this record?",
+  "recordDeleted": "Record deleted",
+  "clearAllRecords": "Clear All Records",
+  "clearAllRecordsConfirm": "Are you sure you want to clear all timer records? This action cannot be undone.",
+  "allRecordsCleared": "All records cleared",
+  "saveRecord": "Save Record",
+  "stopTimer": "Stop Timer"
 }

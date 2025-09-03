@@ -169,5 +169,23 @@
         "type": "int"
       }
     }
-  }
+  },
+  "records": "记录",
+  "totalTime": "总时长",
+  "timerRecords": "计时记录",
+  "noRecords": "暂无记录",
+  "addDescription": "添加描述",
+  "description": "描述",
+  "descriptionPlaceholder": "输入计时描述...",
+  "startTime": "开始时间",
+  "endTime": "结束时间",
+  "duration": "持续时间",
+  "deleteRecord": "删除记录",
+  "deleteRecordConfirm": "确定要删除这条记录吗？",
+  "recordDeleted": "记录已删除",
+  "clearAllRecords": "清空所有记录",
+  "clearAllRecordsConfirm": "确定要清空所有计时记录吗？此操作不可撤销。",
+  "allRecordsCleared": "所有记录已清空",
+  "saveRecord": "保存记录",
+  "stopTimer": "停止计时"
 }

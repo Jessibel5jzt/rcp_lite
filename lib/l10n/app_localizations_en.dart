@@ -444,4 +444,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String todayClicksProgress(int current, int goal) {
     return 'Today\'s clicks: $current/$goal';
   }
+
+  @override
+  String get records => 'Records';
+
+  @override
+  String get totalTime => 'Total Time';
+
+  @override
+  String get timerRecords => 'Timer Records';
+
+  @override
+  String get noRecords => 'No records yet';
+
+  @override
+  String get addDescription => 'Add Description';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get descriptionPlaceholder => 'Enter timer description...';
+
+  @override
+  String get startTime => 'Start Time';
+
+  @override
+  String get endTime => 'End Time';
+
+  @override
+  String get duration => 'Duration';
+
+  @override
+  String get deleteRecord => 'Delete Record';
+
+  @override
+  String get deleteRecordConfirm =>
+      'Are you sure you want to delete this record?';
+
+  @override
+  String get recordDeleted => 'Record deleted';
+
+  @override
+  String get clearAllRecords => 'Clear All Records';
+
+  @override
+  String get clearAllRecordsConfirm =>
+      'Are you sure you want to clear all timer records? This action cannot be undone.';
+
+  @override
+  String get allRecordsCleared => 'All records cleared';
+
+  @override
+  String get saveRecord => 'Save Record';
+
+  @override
+  String get stopTimer => 'Stop Timer';
 }

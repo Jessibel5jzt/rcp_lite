@@ -439,4 +439,58 @@ class AppLocalizationsZh extends AppLocalizations {
   String todayClicksProgress(int current, int goal) {
     return '今日点击: $current/$goal';
   }
+
+  @override
+  String get records => '记录';
+
+  @override
+  String get totalTime => '总时长';
+
+  @override
+  String get timerRecords => '计时记录';
+
+  @override
+  String get noRecords => '暂无记录';
+
+  @override
+  String get addDescription => '添加描述';
+
+  @override
+  String get description => '描述';
+
+  @override
+  String get descriptionPlaceholder => '输入计时描述...';
+
+  @override
+  String get startTime => '开始时间';
+
+  @override
+  String get endTime => '结束时间';
+
+  @override
+  String get duration => '持续时间';
+
+  @override
+  String get deleteRecord => '删除记录';
+
+  @override
+  String get deleteRecordConfirm => '确定要删除这条记录吗？';
+
+  @override
+  String get recordDeleted => '记录已删除';
+
+  @override
+  String get clearAllRecords => '清空所有记录';
+
+  @override
+  String get clearAllRecordsConfirm => '确定要清空所有计时记录吗？此操作不可撤销。';
+
+  @override
+  String get allRecordsCleared => '所有记录已清空';
+
+  @override
+  String get saveRecord => '保存记录';
+
+  @override
+  String get stopTimer => '停止计时';
 }

@@ -913,6 +913,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today\'s clicks: {current}/{goal}'**
   String todayClicksProgress(int current, int goal);
+
+  /// No description provided for @records.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get records;
+
+  /// No description provided for @totalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Time'**
+  String get totalTime;
+
+  /// No description provided for @timerRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer Records'**
+  String get timerRecords;
+
+  /// No description provided for @noRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No records yet'**
+  String get noRecords;
+
+  /// No description provided for @addDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Description'**
+  String get addDescription;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @descriptionPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter timer description...'**
+  String get descriptionPlaceholder;
+
+  /// No description provided for @startTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Time'**
+  String get startTime;
+
+  /// No description provided for @endTime.
+  ///
+  /// In en, this message translates to:
+  /// **'End Time'**
+  String get endTime;
+
+  /// No description provided for @duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get duration;
+
+  /// No description provided for @deleteRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Record'**
+  String get deleteRecord;
+
+  /// No description provided for @deleteRecordConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this record?'**
+  String get deleteRecordConfirm;
+
+  /// No description provided for @recordDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Record deleted'**
+  String get recordDeleted;
+
+  /// No description provided for @clearAllRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All Records'**
+  String get clearAllRecords;
+
+  /// No description provided for @clearAllRecordsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to clear all timer records? This action cannot be undone.'**
+  String get clearAllRecordsConfirm;
+
+  /// No description provided for @allRecordsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'All records cleared'**
+  String get allRecordsCleared;
+
+  /// No description provided for @saveRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Record'**
+  String get saveRecord;
+
+  /// No description provided for @stopTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop Timer'**
+  String get stopTimer;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,40 @@ import 'l10n/app_localizations.dart';
 import 'dart:async';
 import 'dart:math';
 
+// 计时记录数据类
+class TimerRecord {
+  final DateTime startTime;
+  final DateTime endTime;
+  final int duration; // 持续时间（秒）
+  final String description;
+
+  TimerRecord({
+    required this.startTime,
+    required this.endTime,
+    required this.duration,
+    this.description = '',
+  });
+
+  String get formattedDuration {
+    int hours = duration ~/ 3600;
+    int minutes = (duration % 3600) ~/ 60;
+    int seconds = duration % 60;
+    return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+  }
+
+  String get formattedDate {
+    return '${startTime.year}-${startTime.month.toString().padLeft(2, '0')}-${startTime.day.toString().padLeft(2, '0')}';
+  }
+
+  String get formattedStartTime {
+    return '${startTime.hour.toString().padLeft(2, '0')}:${startTime.minute.toString().padLeft(2, '0')}';
+  }
+
+  String get formattedEndTime {
+    return '${endTime.hour.toString().padLeft(2, '0')}:${endTime.minute.toString().padLeft(2, '0')}';
+  }
+}
+
 void main() {
   runApp(const MyApp());
 }
@@ -41,6 +75,8 @@ class AppState extends ChangeNotifier {
   Timer? _timer;
   int timerSeconds = 0;
   bool isTimerRunning = false;
+  DateTime? timerStartTime;
+  List<TimerRecord> timerRecords = [];
 
   // 语言切换方法
   void changeLanguage(Locale locale) {
@@ -168,6 +204,7 @@ class AppState extends ChangeNotifier {
   void startTimer() {
     if (!isTimerRunning) {
       isTimerRunning = true;
+      timerStartTime = DateTime.now();
       _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
         timerSeconds++;
         notifyListeners();
@@ -177,7 +214,22 @@ class AppState extends ChangeNotifier {
   }
 
   void stopTimer() {
-    if (isTimerRunning) {
+    if (isTimerRunning && timerStartTime != null && timerSeconds > 0) {
+      isTimerRunning = false;
+      _timer?.cancel();
+      
+      // 保存计时记录（无描述）
+      final endTime = DateTime.now();
+      final record = TimerRecord(
+        startTime: timerStartTime!,
+        endTime: endTime,
+        duration: timerSeconds,
+        description: '', // 默认无描述，后续可以通过对话框添加
+      );
+      timerRecords.add(record);
+      
+      notifyListeners();
+    } else if (isTimerRunning) {
       isTimerRunning = false;
       _timer?.cancel();
       notifyListeners();
@@ -185,9 +237,59 @@ class AppState extends ChangeNotifier {
   }
 
   void resetTimer() {
-    stopTimer();
+    // 如果正在运行，先停止并保存记录
+    if (isTimerRunning) {
+      stopTimer();
+      // 为重置操作添加描述
+      if (timerRecords.isNotEmpty) {
+        final lastIndex = timerRecords.length - 1;
+        updateTimerRecordDescription(lastIndex, 'Reset');
+      }
+    }
     timerSeconds = 0;
+    timerStartTime = null;
     notifyListeners();
+  }
+
+  // 计时记录管理
+  void deleteTimerRecord(int index) {
+    if (index >= 0 && index < timerRecords.length) {
+      timerRecords.removeAt(index);
+      notifyListeners();
+    }
+  }
+
+  void clearAllTimerRecords() {
+    timerRecords.clear();
+    notifyListeners();
+  }
+
+  void updateTimerRecordDescription(int index, String description) {
+    if (index >= 0 && index < timerRecords.length) {
+      final record = timerRecords[index];
+      timerRecords[index] = TimerRecord(
+        startTime: record.startTime,
+        endTime: record.endTime,
+        duration: record.duration,
+        description: description,
+      );
+      notifyListeners();
+    }
+  }
+
+  // 获取今日计时记录
+  List<TimerRecord> get todayTimerRecords {
+    final today = DateTime.now();
+    return timerRecords.where((record) {
+      return record.startTime.year == today.year &&
+             record.startTime.month == today.month &&
+             record.startTime.day == today.day;
+    }).toList();
+  }
+
+  // 获取总计时时间
+  int get totalTimerDuration {
+    return timerRecords.fold(0, (sum, record) => sum + record.duration);
   }
 
   String get formattedTime {
@@ -1024,7 +1126,15 @@ class StatsPage extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         ElevatedButton.icon(
-                          onPressed: appState.isTimerRunning ? appState.stopTimer : null,
+                          onPressed: appState.isTimerRunning ? () {
+                            // 立即停止计时器并保存基本记录
+                            final duration = appState.timerSeconds;
+                            final startTime = appState.timerStartTime;
+                            appState.stopTimer(); // 立即停止
+                            
+                            // 然后显示添加描述的对话框
+                            _showAddDescriptionDialog(context, appState, localizations, duration, startTime!);
+                          } : null,
                           icon: const Icon(Icons.pause),
                           label: Text(localizations.pause),
                         ),
@@ -1034,6 +1144,25 @@ class StatsPage extends StatelessWidget {
                           icon: const Icon(Icons.stop),
                           label: Text(localizations.reset),
                         ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        TextButton.icon(
+                          onPressed: () {
+                            _showTimerRecordsDialog(context, appState, localizations);
+                          },
+                          icon: const Icon(Icons.history),
+                          label: Text('${localizations.records} (${appState.timerRecords.length})'),
+                        ),
+                        const SizedBox(width: 16),
+                        if (appState.timerRecords.isNotEmpty)
+                          Text(
+                            '${localizations.totalTime}: ${_formatDuration(appState.totalTimerDuration)}',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
                       ],
                     ),
                   ],
@@ -1059,7 +1188,7 @@ class StatsPage extends StatelessWidget {
               mainAxisSpacing: 8,
               crossAxisSpacing: 8,
               children: stats.entries.map((entry) {
-                final getIconForStat = (String key) {
+                IconData getIconForStat(String key) {
                   if (key == localizations.favoriteWords) return Icons.favorite;
                   if (key == localizations.clicksTotal) return Icons.touch_app;
                   if (key == localizations.clicksToday) return Icons.today;
@@ -1068,7 +1197,7 @@ class StatsPage extends StatelessWidget {
                   if (key == localizations.completedItems) return Icons.check_circle;
                   if (key == localizations.usageDays) return Icons.calendar_today;
                   return Icons.bar_chart;
-                };
+                }
                 
                 final colors = [
                   Colors.red, Colors.blue, Colors.green, Colors.orange,
@@ -1108,6 +1237,294 @@ class StatsPage extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  // 格式化持续时间
+  String _formatDuration(int seconds) {
+    int hours = seconds ~/ 3600;
+    int minutes = (seconds % 3600) ~/ 60;
+    int secs = seconds % 60;
+    return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${secs.toString().padLeft(2, '0')}';
+  }
+
+  // 显示添加描述对话框（计时器已停止）
+  void _showAddDescriptionDialog(BuildContext context, AppState appState, AppLocalizations localizations, int duration, DateTime startTime) {
+    final TextEditingController descriptionController = TextEditingController();
+    
+    showDialog(
+      context: context,
+      barrierDismissible: false, // 防止意外关闭
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(localizations.saveRecord),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('${localizations.duration}: ${_formatDuration(duration)}'),
+              const SizedBox(height: 16),
+              TextField(
+                controller: descriptionController,
+                decoration: InputDecoration(
+                  labelText: localizations.description,
+                  hintText: localizations.descriptionPlaceholder,
+                  border: const OutlineInputBorder(),
+                ),
+                maxLines: 2,
+                autofocus: true,
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                // 保存没有描述的记录
+                Navigator.of(context).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(localizations.saveRecord)),
+                );
+              },
+              child: Text(localizations.cancel),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                // 更新最后一条记录的描述
+                if (appState.timerRecords.isNotEmpty) {
+                  final lastIndex = appState.timerRecords.length - 1;
+                  appState.updateTimerRecordDescription(lastIndex, descriptionController.text.trim());
+                }
+                Navigator.of(context).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(localizations.saveRecord)),
+                );
+              },
+              child: Text(localizations.save),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // 显示计时记录对话框
+  void _showTimerRecordsDialog(BuildContext context, AppState appState, AppLocalizations localizations) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          insetPadding: const EdgeInsets.all(16),
+          child: SizedBox(
+            width: double.maxFinite,
+            height: MediaQuery.of(context).size.height * 0.8,
+            child: Column(
+              children: [
+                AppBar(
+                  title: Text(localizations.timerRecords),
+                  automaticallyImplyLeading: false,
+                  actions: [
+                    if (appState.timerRecords.isNotEmpty)
+                      IconButton(
+                        icon: const Icon(Icons.delete_sweep),
+                        onPressed: () {
+                          _showClearAllRecordsDialog(context, appState, localizations);
+                        },
+                      ),
+                    IconButton(
+                      icon: const Icon(Icons.close),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ],
+                ),
+                Expanded(
+                  child: appState.timerRecords.isEmpty
+                      ? Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.timer_off,
+                                size: 64,
+                                color: Colors.grey.shade400,
+                              ),
+                              const SizedBox(height: 16),
+                              Text(
+                                localizations.noRecords,
+                                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                      color: Colors.grey.shade600,
+                                    ),
+                              ),
+                            ],
+                          ),
+                        )
+                      : ListView.builder(
+                          padding: const EdgeInsets.all(16),
+                          itemCount: appState.timerRecords.length,
+                          itemBuilder: (context, index) {
+                            final record = appState.timerRecords[appState.timerRecords.length - 1 - index];
+                            return Card(
+                              margin: const EdgeInsets.only(bottom: 8),
+                              child: ListTile(
+                                leading: CircleAvatar(
+                                  backgroundColor: Colors.blue.shade100,
+                                  child: Icon(
+                                    Icons.timer,
+                                    color: Colors.blue.shade700,
+                                  ),
+                                ),
+                                title: Text(
+                                  record.description.isEmpty 
+                                      ? '${localizations.duration}: ${record.formattedDuration}'
+                                      : record.description,
+                                  style: const TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text('${localizations.duration}: ${record.formattedDuration}'),
+                                    Text('${record.formattedDate} ${record.formattedStartTime} - ${record.formattedEndTime}'),
+                                  ],
+                                ),
+                                trailing: IconButton(
+                                  icon: const Icon(Icons.delete, color: Colors.red),
+                                  onPressed: () {
+                                    _showDeleteRecordDialog(context, appState, localizations, appState.timerRecords.length - 1 - index);
+                                  },
+                                ),
+                                onTap: () {
+                                  _showEditDescriptionDialog(context, appState, localizations, appState.timerRecords.length - 1 - index);
+                                },
+                              ),
+                            );
+                          },
+                        ),
+                ),
+                if (appState.timerRecords.isNotEmpty)
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      border: Border(top: BorderSide(color: Colors.grey.shade300)),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          '${localizations.records}: ${appState.timerRecords.length}',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        Text(
+                          '${localizations.totalTime}: ${_formatDuration(appState.totalTimerDuration)}',
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.blue.shade700,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // 显示删除记录对话框
+  void _showDeleteRecordDialog(BuildContext context, AppState appState, AppLocalizations localizations, int index) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(localizations.deleteRecord),
+          content: Text(localizations.deleteRecordConfirm),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(localizations.cancel),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                appState.deleteTimerRecord(index);
+                Navigator.of(context).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(localizations.recordDeleted)),
+                );
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+              child: Text(localizations.delete),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // 显示清空所有记录对话框
+  void _showClearAllRecordsDialog(BuildContext context, AppState appState, AppLocalizations localizations) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(localizations.clearAllRecords),
+          content: Text(localizations.clearAllRecordsConfirm),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(localizations.cancel),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                appState.clearAllTimerRecords();
+                Navigator.of(context).pop();
+                Navigator.of(context).pop(); // 关闭记录对话框
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(localizations.allRecordsCleared)),
+                );
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+              child: Text(localizations.clearAll),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // 显示编辑描述对话框
+  void _showEditDescriptionDialog(BuildContext context, AppState appState, AppLocalizations localizations, int index) {
+    final TextEditingController controller = TextEditingController(
+      text: appState.timerRecords[index].description,
+    );
+    
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(localizations.addDescription),
+          content: TextField(
+            controller: controller,
+            decoration: InputDecoration(
+              labelText: localizations.description,
+              hintText: localizations.descriptionPlaceholder,
+              border: const OutlineInputBorder(),
+            ),
+            maxLines: 2,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(localizations.cancel),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                appState.updateTimerRecordDescription(index, controller.text.trim());
+                Navigator.of(context).pop();
+              },
+              child: Text(localizations.save),
+            ),
+          ],
+        );
+      },
     );
   }
 }
